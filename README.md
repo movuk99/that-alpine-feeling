@@ -22,7 +22,8 @@ Todo está al principio de **`script.js`**, en el objeto `CONFIG`:
 
 ```js
 const CONFIG = {
-  VIDEO_URL: "",                      // link del video
+  VIDEO_URL: "video/that-alpine-feeling.mp4", // el vídeo
+  VIDEO_POSTER: "video/poster.jpg",   // imagen antes de darle a play
   EMAIL: "",                          // vacío = no se muestra
   PORTFOLIO_URL: "https://movuk.me",
   INSTAGRAM: "matiasmarcin",          // sin la @
@@ -32,7 +33,10 @@ const CONFIG = {
 };
 ```
 
-- **Video:** pega el link entre las comillas de `VIDEO_URL` (YouTube, Vimeo, Drive…). El botón está al final, debajo de la última frase. Mientras esté vacío, dice *Video coming soon* y está desactivado. Con link, dice *Watch the video* y lo abre en una pestaña nueva.
+- **Vídeo:** el botón *Watch the video* está al final, debajo de la última frase.
+  - Ahora el vídeo está alojado en la propia página (`video/that-alpine-feeling.mp4`) y se reproduce a pantalla completa sin salir de ella. Se cierra con *Close*, con Esc o tocando fuera.
+  - Si algún día lo subes a YouTube/Vimeo/Drive, pega ese link completo (`https://…`) en `VIDEO_URL` y el botón lo abrirá en una pestaña nueva.
+  - Si lo dejas vacío (`""`), el botón dice *Video coming soon* y está desactivado.
 - **Frases:** cada línea de `PHRASES` corresponde a una foto (el comentario `// 02.jpg` indica cuál). La última va sin foto, debajo del título *That Alpine Feeling*. Mantén las comillas y la coma al final de cada línea.
 - **Email:** si lo dejas vacío, no aparece.
 
@@ -73,7 +77,16 @@ Todas las fotos ocupan la pantalla completa, con su frase centrada encima.
 
 **Imagen al compartir:** después de cambiar `og.jpg`, WhatsApp y otras apps pueden tardar en refrescar la vista previa porque la guardan en caché.
 
-## 3. Editar y publicar desde la web de GitHub (sin instalar nada)
+## 3. Cambiar el vídeo
+
+GitHub no acepta archivos de más de 100 MB, y en móvil un vídeo pesado tarda en cargar. El original (1,16 GB, 4K) se comprimió a 1080×1920 (H.264, ~49 MB).
+
+1. Exporta el vídeo nuevo en **1080×1920 (o 1920×1080), H.264, MP4**, por debajo de **~60 MB** (unos 2 minutos a 3–4 Mbps). Sin instalar nada: [HandBrake](https://handbrake.fr) con el preset *Fast 1080p30* y la calidad bajada hasta que pese lo justo.
+2. Llámalo **`that-alpine-feeling.mp4`** y súbelo a la carpeta `video/` sustituyendo el anterior.
+3. Opcional: cambia `video/poster.jpg` por un fotograma del vídeo nuevo (1080×1920).
+4. Sube el número de versión en `index.html` (`?v=…`) para que nadie vea el vídeo antiguo en caché.
+
+## 4. Editar y publicar desde la web de GitHub (sin instalar nada)
 
 1. Entra en https://github.com/movuk99/that-alpine-feeling.
 2. **Editar texto:** abre el archivo (por ejemplo `script.js`), pulsa el lápiz ✏️ (*Edit this file*), cambia lo que quieras y pulsa **Commit changes…**. Escribe un mensaje corto y claro (*Update video link*) y confirma.
@@ -82,7 +95,7 @@ Todas las fotos ocupan la pantalla completa, con su frase centrada encima.
 
 > **Caché:** los navegadores guardan `script.js` y `styles.css` hasta 10 minutos. Si cambias alguno de los dos, sube también el número de versión en `index.html` (`script.js?v=3` → `?v=4`, `styles.css?v=3` → `?v=4`). Así quien ya visitó la página recibe la versión nueva al momento.
 
-## 4. Conectar un dominio propio (por ejemplo `film.movuk.me`)
+## 5. Conectar un dominio propio (por ejemplo `film.movuk.me`)
 
 1. En el panel de tu proveedor de dominio (donde gestionas `movuk.me`), crea un registro DNS:
    - **Tipo:** `CNAME`

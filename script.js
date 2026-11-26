@@ -3,8 +3,11 @@
    ========================================================================== */
 
 const CONFIG = {
-  // Link to the video. While empty, the button reads "Video coming soon" and is disabled.
-  VIDEO_URL: "",
+  // The video. A file in the video/ folder plays right here on the page;
+  // a full link (https://…) opens in a new tab instead.
+  // While empty, the button reads "Video coming soon" and is disabled.
+  VIDEO_URL: "video/that-alpine-feeling.mp4",
+  VIDEO_POSTER: "video/poster.jpg", // image shown before the video starts
 
   // Contact. Leave EMAIL empty to hide it.
   EMAIL: "",
@@ -52,7 +55,40 @@ const CONFIG = {
   // --- Video button ----------------------------------------------------------
   const btn = $("[data-video]");
   const url = (CONFIG.VIDEO_URL || "").trim();
-  if (btn && url) {
+  const isFile = url && !/^https?:\/\//i.test(url);
+  const player = $("[data-player]");
+  const playerVideo = player && player.querySelector("video");
+
+  if (btn && !url) {
+    // No video yet: disabled button.
+    btn.removeAttribute("href");
+    btn.removeAttribute("target");
+    btn.setAttribute("aria-disabled", "true");
+    btn.textContent = "Video coming soon";
+  } else if (btn && isFile && player && playerVideo && typeof player.showModal === "function") {
+    // Local video file: play it in a full-screen player on this page.
+    btn.href = url;
+    btn.removeAttribute("target");
+    btn.removeAttribute("aria-disabled");
+    btn.innerHTML = 'Watch the video <span aria-hidden="true">▶</span>';
+    if (CONFIG.VIDEO_POSTER) playerVideo.poster = CONFIG.VIDEO_POSTER;
+
+    btn.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let people open it in a new tab
+      e.preventDefault();
+      if (playerVideo.getAttribute("src") !== url) playerVideo.src = url;
+      player.showModal();
+      const p = playerVideo.play();
+      if (p && p.catch) p.catch(() => {}); // autoplay can be refused; controls stay available
+    });
+
+    const close = () => { if (player.open) player.close(); };
+    player.querySelector("[data-player-close]").addEventListener("click", close);
+    // Click on the dark area around the video closes it.
+    player.addEventListener("click", (e) => { if (e.target === player) close(); });
+    player.addEventListener("close", () => playerVideo.pause());
+  } else if (btn) {
+    // External link (YouTube, Vimeo, Drive…): open in a new tab.
     btn.href = url;
     btn.target = "_blank";
     btn.rel = "noopener";

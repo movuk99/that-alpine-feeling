@@ -29,8 +29,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Bebas+Neue&display=swap">
   <link rel="preload" as="image" href="images/01.jpg">
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script src="script.js?v=8" defer></script>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script src="script.js?v=9" defer></script>
 </head>
 <body>
 
@@ -76,7 +76,7 @@
       <p class="phrase reveal" data-phrase="4">This is my attempt to capture that feeling in my thesis project.</p>
       <p class="interlude__note reveal" data-closing>And this is why this grant would change everything for me.</p>
       <div class="interlude__cta reveal">
-        <a class="btn" data-video aria-disabled="true">Video coming soon</a>
+        <a class="btn" data-video href="video/that-alpine-feeling.mp4" target="_blank" rel="noopener">Watch the video</a>
       </div>
     </section>
   </main>
@@ -94,6 +94,12 @@
       <p class="end__note label">Pulp Friction Creative Grant · 2026 application</p>
     </div>
   </footer>
+
+  <!-- VIDEO PLAYER (opened by the "Watch the video" button) -------------- -->
+  <dialog class="player" data-player aria-label="That Alpine Feeling — video">
+    <button class="player__close label" type="button" data-player-close>Close <span aria-hidden="true">✕</span></button>
+    <video class="player__video" controls playsinline preload="none" width="1080" height="1920"></video>
+  </dialog>
 
 </body>
 </html>
